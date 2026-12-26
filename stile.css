@@ -1,0 +1,442 @@
+/* Atlante dei Personaggi Storici. Stessa famiglia degli altri atlanti (pergamena, cielo scuro); carattere proprio IM Fell English, stampa del Seicento (LINEE-GUIDA §6: titoli e menu; i testi lunghi nel carattere di sistema; greco e cirillico che mancano cadono sul carattere del computer); colore proprio: lapislazzuli e oro. */
+:root{--carta:#f6f1e7;--carta2:#ece4d3;--ink:#1f2433;--tenue:#5c6072;--riga:#d6ccb6;--lapis:#1d3a7a;--lapis2:#2c52a3;--oro:#b98a3e;--ombra:0 8px 28px rgba(8,14,34,.35);color-scheme:light}
+@font-face{font-family:"IM Fell English";src:url("lib/caratteri/IMFellEnglish.ttf") format("truetype");font-weight:400;font-display:swap}
+:root{--font-titoli:"IM Fell English","Iowan Old Style",Palatino,Georgia,serif;--font-menu:"IM Fell English","Iowan Old Style",Palatino,Georgia,serif}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;margin:0}
+body{font:0.9375rem/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#0a1230;overflow:hidden}
+h1,h2,h3{font-family:var(--font-titoli);line-height:1.2;margin:0}
+button,select,input{font:inherit;color:inherit}button,select,summary{font-family:var(--font-menu)}button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2.5px solid var(--oro);outline-offset:2px}
+#app{display:grid;grid-template-columns:340px 1fr;height:100%;position:relative}
+#pannello{background:radial-gradient(ellipse at 15% 0,rgba(44,82,163,.10),transparent 55%),var(--carta);border-right:2px solid var(--oro);padding:18px 16px 0;overflow-y:auto;display:flex;flex-direction:column;gap:13px;z-index:30}
+#pannello>*{flex:none}#filtri .riga{margin:9px 0}
+#pannello h1{font-size:1.3125rem;color:var(--lapis);display:flex;gap:10px;align-items:center}#pannello h1 svg{width:44px;flex:none}
+.sotto{margin:7px 0 10px;color:var(--tenue);font-size:0.8438rem}
+h2{font-size:0.875rem;color:var(--lapis)}
+.nota{margin:-7px 0 0;color:var(--tenue);font-size:0.7812rem}
+.pillole,.chips{display:flex;flex-wrap:wrap;gap:6px}
+.pillole button,.chip{border:1px solid var(--lapis);border-radius:99px;background:none;padding:4px 11px;font-size:0.8125rem;font-weight:600;color:var(--lapis)}
+.pillole button[aria-pressed=true]{background:var(--lapis);color:#fff}
+.chips{margin-top:8px;gap:5px}.chip{padding:3px 9px;border-color:var(--riga);color:var(--tenue);font-weight:500;display:flex;align-items:center;gap:7px}
+.chip i,.punto{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none;display:inline-block}
+.chip[aria-pressed=true]{background:#fff;color:var(--ink);border-color:var(--c)}.chip[aria-pressed=false] i{opacity:.35}
+.chip b{display:none}
+#cerca,select{width:100%;padding:10px 12px;border:1px solid var(--riga);border-radius:10px;background:#fff}
+#cerca{font-size:1rem;border-color:var(--lapis2)}
+.griglia2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pieno,.vuoto{border:1px solid var(--lapis);border-radius:10px;padding:9px 12px;font-weight:600}
+.pieno{background:linear-gradient(180deg,var(--lapis2),var(--lapis));color:#fff}.vuoto{background:#fff;color:var(--lapis)}
+.pieno:hover{filter:brightness(1.12)}.vuoto:hover{background:var(--carta2)}
+.testo{border:0;background:none;color:var(--lapis);text-decoration:underline;text-underline-offset:3px;padding:4px 0;text-align:start;font-weight:600}
+.riga{display:grid;grid-template-columns:104px 1fr;gap:8px;align-items:center;font-size:0.8125rem}
+summary{cursor:pointer;font-weight:600;color:var(--lapis)}
+.spunta{display:flex;gap:9px;padding:5px 0;font-size:0.875rem}.spunta input{accent-color:var(--lapis);width:17px;height:17px;flex:none;margin-top:2px}
+.conta{border-top:1px solid var(--riga);padding-top:12px}
+ul{list-style:none;margin:0;padding:0}
+#elenco{margin:0 -16px;padding-bottom:20px}
+.voce{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:baseline;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--riga);padding:9px 16px}
+.voce:hover{background:var(--carta2)}.voce strong{display:block;font-weight:600;line-height:1.3}.voce small{color:var(--tenue);font-size:0.7812rem;display:block}
+.voce em{font-style:normal;color:var(--oro);font-size:0.8125rem}
+.tondo{width:38px;height:38px;border-radius:50%;border:1px solid var(--riga);background:#fff;font-size:1.375rem;line-height:1}
+#chiudi-pannello,.solo-tel{display:none}
+
+main{position:relative;overflow:hidden;background:radial-gradient(1px 1px at 12% 18%,#fff 50%,transparent 51%) 0 0/310px 290px,radial-gradient(1px 1px at 58% 84%,#dfe8ff 50%,transparent 51%) 0 0/290px 250px,radial-gradient(1.5px 1.5px at 79% 48%,#ffe9c9 50%,transparent 51%) 0 0/370px 330px,radial-gradient(ellipse at 50% 42%,#1c2f6b 0,#0b1434 55%,#050817 100%)}
+#mappa{position:absolute;inset:0 0 var(--tempo-h,178px)}
+#mappa-no{position:absolute;top:35%;left:10%;right:10%;text-align:center;color:#fff;font-size:1.125rem}
+#comandi{position:absolute;top:12px;left:12px;display:flex;flex-direction:column;gap:7px;align-items:flex-start;z-index:5}
+.gruppo{display:flex;background:rgba(246,241,231,.95);border:1px solid var(--oro);border-radius:99px;padding:3px;box-shadow:var(--ombra)}
+.gruppo button{border:0;background:none;border-radius:99px;padding:6px 13px;font-size:0.8125rem;font-weight:600;color:var(--tenue);white-space:nowrap}
+.gruppo button[aria-pressed=true]{background:var(--lapis);color:#fff}
+#rosa{position:absolute;right:16px;bottom:196px;width:86px;height:86px;background:url(lib/decori/rosa-venti.svg) center/contain no-repeat;opacity:.75;pointer-events:none}
+#conf-nota{position:absolute;left:14px;bottom:186px;margin:0;color:#dfe6fb;font-size:0.7812rem;text-shadow:0 1px 3px #000;z-index:4}
+.maplibregl-popup-content{background:var(--carta);border-radius:10px;padding:8px 12px;font-size:0.8125rem;box-shadow:var(--ombra)}
+.maplibregl-popup-content strong{display:block;font-family:var(--font-titoli);font-size:0.875rem;color:var(--lapis)}
+
+#tempo{position:absolute;left:0;right:0;bottom:0;min-height:178px;background:linear-gradient(180deg,rgba(16,28,63,.93),#0a1230);border-top:2px solid var(--oro);color:#eef2ff;padding:9px 16px 0;z-index:6;display:grid;grid-template-rows:auto auto 80px;align-content:start;gap:5px}   /* alta quanto serve: col testo grande la riga dei nomi non si taglia (app.js misura e passa --tempo-h) */
+.t-testa{display:flex;align-items:center;gap:12px}#t-play{padding:4px 13px;border-color:var(--oro);white-space:nowrap}#t-tutta{padding:4px 12px;margin-left:auto;background:none;color:#eef2ff;border-color:#7f92c9}
+#t-stato{font-family:var(--font-titoli);font-size:1.0625rem}
+#t-vite{display:flex;gap:7px;overflow-x:auto;align-items:center;scrollbar-width:none}
+#t-vite button{flex:none;border:1px solid color-mix(in srgb,var(--c) 70%,#fff);background:color-mix(in srgb,var(--c) 45%,#0a1230);color:#fff;border-radius:99px;padding:3px 11px;font-size:0.8125rem;white-space:nowrap}
+#t-asse{position:relative}#t-tela{position:absolute;inset:0;width:100%;height:100%}
+#t-anno{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+#t-anno:focus-visible~*,#t-asse:focus-within{outline:2px solid var(--oro);border-radius:4px}
+#t-ago{position:absolute;top:0;bottom:16px;width:2px;background:#ffd98a;box-shadow:0 0 8px #ffd98a;pointer-events:none}
+
+#scheda{position:absolute;top:12px;right:12px;bottom:190px;width:430px;background:var(--carta);border:1px solid var(--oro);border-radius:14px;box-shadow:var(--ombra);overflow-y:auto;z-index:20;padding:0 20px 24px;overflow-wrap:anywhere}
+#scheda .barra,#foglio .barra{position:sticky;top:0;display:flex;justify-content:flex-end;gap:8px;padding:10px 0 0;pointer-events:none;z-index:3}
+.barra>*{pointer-events:auto;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.testa{margin:-48px -20px 0;padding:20px 66px 18px 20px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 88%,#0a1230),#12204a);color:#fff;border-bottom:3px solid var(--oro)}
+.testa .orig{font-size:1.25rem;line-height:1.35;opacity:.95;margin:0 0 6px}.testa .orig small{font-size:0.7812rem;opacity:.85}
+.testa h2{font-size:1.6875rem;color:#fff}.testa p{margin:7px 0 0;font-size:0.875rem}.testa img{height:14px;vertical-align:-1px;margin-inline-end:6px;border-radius:2px}
+.foto{margin:0 -20px;background:#12204a;text-align:center}.foto img{display:block;width:100%;max-height:300px;object-fit:contain}.foto .credito{margin:0;padding:5px 20px 7px;font-size:0.75rem;line-height:1.35;color:#d9e2f5;overflow-wrap:anywhere}.foto .credito a{color:inherit}
+.azioni{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}.azioni button,.azioni a{border:1px solid var(--lapis);background:#fff;color:var(--lapis);border-radius:99px;padding:5px 12px;font-size:0.8125rem;font-weight:600}.azioni a{text-decoration:none;display:inline-block}.azioni button[aria-pressed=true]{background:var(--lapis);color:#fff}
+#scheda h3,#foglio h3{font-size:1.0625rem;color:var(--lapis);margin:24px 0 8px}
+#scheda p{margin:0 0 10px}.vita{font-size:1.0312rem;line-height:1.6}
+.tappe li{display:grid;grid-template-columns:86px 1fr;border-left:2px solid var(--oro);margin-left:5px}
+.tappe li{display:block}.tappe button{display:grid;grid-template-columns:86px 1fr;width:100%;border:0;background:none;padding:0;text-align:start}.tappe b{font-weight:600;color:var(--lapis);padding:5px 0 5px 14px;position:relative;font-size:0.8438rem}.tappe b::before{content:"";position:absolute;left:-6px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--oro)}
+.tappe span{padding:5px 0}.tappe small{color:var(--tenue)}.tappe li:hover{background:var(--carta2)}
+blockquote{margin:0;padding:16px 18px;background:#12204a;color:#fff;border-radius:12px}blockquote p{font:italic 1.25rem/1.45 "Iowan Old Style",Palatino,Georgia,serif;margin:0 0 8px!important}blockquote div{font-size:0.9375rem}blockquote small{opacity:.8;display:block;margin-top:6px}
+.discute{background:#fff;border:1px solid var(--riga);border-radius:12px;padding:12px 15px}
+.linee{display:grid;gap:4px}.linea{display:grid;grid-template-columns:minmax(0,42%) 1fr;gap:10px;align-items:center;background:none;border:0;padding:3px 0;text-align:start;font-size:0.8438rem}
+.linea>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.linea:hover>span:first-child{text-decoration:underline}.pista{position:relative;height:14px;background:var(--carta2);border-radius:4px}.pista i{position:absolute;top:0;bottom:0;background:var(--c);border-radius:4px;min-width:3px}
+.linea.io{font-weight:700}
+.scritture{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:7px}.scritture div{background:#fff;border:1px solid var(--riga);border-radius:9px;padding:7px 10px;font-size:1rem;line-height:1.3}.scritture small{display:block;font-size:0.75rem;color:var(--tenue)}
+.link{display:grid;gap:0}.link a{color:var(--lapis);padding:7px 0;border-bottom:1px solid var(--riga);display:block}
+a{color:var(--lapis)}.piccolo{font-size:0.8125rem;color:var(--tenue)}
+ol{margin:0;padding-left:20px}ol li{margin:0 0 7px}
+.legame{border:0;background:none;padding:3px 0;color:var(--lapis);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#articolo{background:#fff;border:1px solid var(--riga);border-radius:12px;padding:12px 15px;margin-top:10px;white-space:pre-line;max-height:420px;overflow:auto}
+
+#foglio{position:absolute;inset:12px 12px 12px 352px;background:var(--carta);border:1px solid var(--oro);border-radius:14px;box-shadow:var(--ombra);overflow-y:auto;z-index:25;padding:0 28px 32px}
+#foglio h2{font-size:1.875rem;color:var(--lapis);margin:-34px 50px 8px 0}#foglio .intro{font-size:1.0625rem;max-width:68ch;margin:0 0 20px}
+.cifre{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--riga);border-block:1px solid var(--riga);margin:0 0 22px}.cifre div{background:var(--carta);padding:14px 16px}.cifre div:first-child{padding-inline-start:0}.cifre strong{display:block;font:700 2.125rem/1.1 var(--font-titoli);color:var(--lapis)}.cifre span{font-size:0.875rem;color:var(--tenue)}
+.colonne{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px 34px}
+.barrav{display:grid;grid-template-columns:minmax(0,40%) 1fr 54px;gap:10px;align-items:center;font-size:0.875rem;padding:3px 0}.barrav i{display:block;height:13px;background:var(--c,var(--lapis2));border-radius:3px;min-width:2px}.barrav b{font-weight:600;text-align:end;font-variant-numeric:tabular-nums}.barrav button{border:0;background:none;padding:0;text-align:start;color:var(--lapis);text-decoration:underline}
+.istogramma{display:flex;align-items:flex-end;gap:3px;height:170px;border-bottom:1px solid var(--ink)}.istogramma div{flex:1;background:var(--lapis2);position:relative}.istogramma span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:0.75rem;font-weight:600}.ist-x{display:flex;gap:3px;font-size:0.75rem;color:var(--tenue)}.ist-x span{flex:1;text-align:center;white-space:nowrap}
+.percorsi{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}.percorso{text-align:start;border:0;border-radius:12px;padding:18px;background:linear-gradient(140deg,var(--c),#12204a);color:#fff;min-height:128px;display:flex;flex-direction:column;gap:6px;justify-content:flex-end}.percorso strong{font:600 1.125rem/1.25 var(--font-titoli)}.percorso:hover{filter:brightness(1.15)}
+.quizb{display:flex;flex-wrap:wrap;gap:8px}.attivita{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}.attivita b{display:block;color:var(--lapis);margin-bottom:4px}
+.scroll{overflow-x:auto}
+#guida{position:absolute;left:50%;transform:translateX(-50%);bottom:190px;width:min(640px,calc(100% - 24px));background:var(--carta);border:2px solid var(--oro);border-radius:14px;box-shadow:var(--ombra);padding:14px 18px;z-index:22}
+#app:has(#scheda:not([hidden])) #guida{left:12px;transform:none;width:min(560px,calc(100% - 470px))}
+#guida strong{font:600 1.0625rem/1.3 var(--font-titoli);color:var(--lapis);display:block}#guida p{margin:5px 0 10px}#guida .piedi{display:flex;gap:8px;align-items:center}#guida .piedi span{margin-inline-end:auto;color:var(--tenue);font-size:0.8125rem}
+.opz{display:grid;gap:7px;margin:10px 0}.opz button{text-align:start;border:1px solid var(--lapis);border-radius:10px;background:#fff;padding:9px 13px}.opz .si{background:#24704a;color:#fff;border-color:#24704a}.opz .no{background:#9c2f2f;color:#fff;border-color:#9c2f2f}
+.facile #scheda,.facile #foglio,.facile #guida{font-size:1.125rem;line-height:1.75;letter-spacing:.02em;word-spacing:.08em}.facile .vita{font-size:1.25rem;line-height:1.85}
+
+.albero{position:relative;margin:4px 0 12px}.albero svg{position:absolute;inset:0}.albero path{fill:none;stroke:var(--oro);stroke-width:1.8}
+.gen{position:absolute;left:18px;font:600 0.8125rem/1.3 var(--font-titoli);color:var(--lapis);background:var(--carta);padding-inline-end:8px;z-index:1}
+.par{position:absolute;display:flex;flex-direction:column;justify-content:center;background:#fff;border:1px solid var(--riga);border-radius:9px;padding:3px 6px;text-align:center;line-height:1.18;overflow:hidden;color:var(--ink)}
+.par b{font-weight:600;font-size:0.7812rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word}.par small{font-size:0.7188rem;color:var(--tenue)}
+.par.qui{border:2px solid var(--oro);background:#fff8e2}button.par:hover{background:var(--carta2)}.par.io{background:linear-gradient(180deg,var(--lapis2),var(--lapis));color:#fff;border-color:var(--lapis)}.par.io small{color:#dfe6fb}
+.par.coniuge{border-style:dashed}.par.coniuge.qui{border-style:solid}#foglio .par b{font-size:0.875rem}#foglio .par small{font-size:0.7812rem}
+.breve{display:grid;grid-template-columns:minmax(96px,34%) 1fr;gap:0 12px;margin:0;font-size:0.9062rem}.breve dt,.breve dd{margin:0;padding:7px 0;border-bottom:1px solid var(--riga)}.breve dt{color:var(--tenue)}
+.losapevi{background:#12204a;color:#fff;border-radius:12px;padding:13px 16px;margin:0 0 6px}.losapevi b{color:#ffd98a}
+.leggenda{background:#f6ecd4;color:#3a2a10;border:2px dashed #b08a3e;border-radius:12px;padding:12px 16px;margin:0 0 10px}.leggenda p{margin:0 0 6px}.leggenda p:last-child{margin:0}.leggenda .leg-t{font-size:.92em}.leggenda .leg-t b{color:#7a4f00}.leggenda a{color:#6a4300}
+
+.fatti{list-style:none;margin:0;padding:0}.fatti li{padding:7px 0;border-bottom:1px solid var(--riga)}.fatti span{color:var(--tenue);font-size:0.875rem}.fatti a{color:var(--lapis)}
+.coinc{border-inline-start:3px solid var(--oro);padding:2px 0 2px 12px;margin:10px 0}
+#attivo{color:var(--lapis);font-weight:600}
+.guerre{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:26px 30px}.guerre h3{font-size:1.0625rem;color:var(--lapis);margin:0}.guerre p{margin:3px 0 8px;color:var(--tenue)}
+.gente{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}.gente button{border:1px solid var(--c);border-radius:99px;background:#fff;padding:4px 10px;font-size:0.8438rem;text-align:start}.gente .capo{background:var(--c);color:#fff;font-weight:600}
+.scop{margin:18px 0;columns:2 380px;column-gap:36px}.scop>div{display:grid;grid-template-columns:82px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--riga);break-inside:avoid}.scop b{color:var(--lapis);text-align:end;font-variant-numeric:tabular-nums}.scop .legame{padding:0}
+/* ---------- disegni e sfondi (lib/decori, generati da strumenti/disegni.py) ---------- */
+.dis{display:inline-block;flex:none;background:currentColor;-webkit-mask:var(--d) center/contain no-repeat;mask:var(--d) center/contain no-repeat;pointer-events:none}
+.d0{--d:url(lib/decori/campo0.svg)}.d1{--d:url(lib/decori/campo1.svg)}.d2{--d:url(lib/decori/campo2.svg)}.d3{--d:url(lib/decori/campo3.svg)}.d4{--d:url(lib/decori/campo4.svg)}.d5{--d:url(lib/decori/campo5.svg)}.d6{--d:url(lib/decori/campo6.svg)}.d7{--d:url(lib/decori/campo7.svg)}
+.d-guerre{--d:url(lib/decori/guerre.svg)}.d-scoperte{--d:url(lib/decori/scoperte.svg)}.d-scuola{--d:url(lib/decori/scuola.svg)}.d-numeri{--d:url(lib/decori/numeri.svg)}.d-fonti{--d:url(lib/decori/fonti.svg)}.d-caso{--d:url(lib/decori/caso.svg)}.d-albero{--d:url(lib/decori/albero.svg)}
+#pannello{background:linear-gradient(180deg,transparent 0 300px,var(--carta) 520px),url(lib/decori/cielo-oro.svg) 50% -330px/760px no-repeat,var(--carta)}
+#pannello header{position:relative;margin:0 -16px;padding:0 16px 16px}
+#pannello header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:11px;color:var(--oro);background:currentColor;-webkit-mask:url(lib/decori/fregio0.svg) left center/auto 100% repeat-x;mask:url(lib/decori/fregio0.svg) left center/auto 100% repeat-x;opacity:.75}
+.griglia2 button{display:flex;align-items:center;gap:9px;text-align:start;padding:8px 10px;line-height:1.2;font-size:0.875rem;min-height:54px}
+.griglia2 .dis{width:36px;height:36px}.griglia2 .pieno .dis{color:#ffd98a}.griglia2 .vuoto .dis{color:var(--oro)}.griglia2 .vuoto{border-color:var(--riga)}.griglia2 .vuoto:hover{border-color:var(--oro)}
+.chip i.dis{width:19px;height:19px;border-radius:0;background:var(--c)}
+#cielo{position:absolute;left:50%;top:calc((100% - var(--tempo-h,178px))/2);width:min(1500px,150%);aspect-ratio:1;transform:translate(-50%,-50%);background:url(lib/decori/cielo-chiaro.svg) center/contain no-repeat;opacity:.34;pointer-events:none}
+#monumenti{position:absolute;inset:0;color:#ffd98a;opacity:.72}#monumenti i{position:absolute;top:0;height:36px;width:45px;transform:translateX(-50%)}#monumenti i:first-child{transform:none}#monumenti i:last-child{transform:translateX(-70%)}
+.testa{position:relative;overflow:hidden;padding-bottom:32px;min-height:150px}.testa>*{position:relative}
+.testa .ombra{position:absolute;right:14px;bottom:20px;width:128px;height:128px;color:#ffe7b3;opacity:.34}
+.testa::after{content:"";position:absolute!important;left:0;right:0;bottom:0;height:12px;background:#e9bf6c;-webkit-mask:var(--fr) left center/auto 100% repeat-x;mask:var(--fr) left center/auto 100% repeat-x}
+.epoca0{--fr:url(lib/decori/fregio0.svg)}.epoca1{--fr:url(lib/decori/fregio1.svg)}.epoca2{--fr:url(lib/decori/fregio2.svg)}.epoca3{--fr:url(lib/decori/fregio3.svg)}
+.testa h2{max-width:calc(100% - 20px);text-shadow:0 1px 6px rgba(5,10,30,.5)}
+#scheda{background:linear-gradient(180deg,transparent,var(--carta) 700px),url(lib/decori/cielo-oro.svg) 120% 130px/620px no-repeat,var(--carta)}
+#scheda h3,#foglio h3{position:relative}#scheda h3{padding-bottom:6px;border-bottom:1px solid var(--riga)}#scheda h3::after{content:"";position:absolute;left:0;bottom:-2px;width:46px;height:3px;background:var(--oro)}
+#foglio{background:linear-gradient(180deg,rgba(246,241,231,.0) 0,var(--carta) 620px),url(lib/decori/cielo-oro.svg) calc(100% + 260px) -300px/900px no-repeat,var(--carta)}
+#foglio .fronte{float:right;width:clamp(96px,17vw,190px);aspect-ratio:1;color:var(--oro);margin:-26px 46px 6px 18px}
+#foglio h2{padding-top:14px}.guerre section h3{margin:0!important}.guerre,.percorsi,.colonne,.cifre,.scop{clear:both}
+.guerre section{background:rgba(255,255,255,.55);border:1px solid var(--riga);border-top:3px solid var(--oro);border-radius:4px 4px 12px 12px;padding:14px 16px}
+.percorso{position:relative;overflow:hidden}.percorso::before{content:"";position:absolute;right:-14px;top:-10px;width:110px;height:110px;background:#ffe7b3;opacity:.22;-webkit-mask:url(lib/decori/campo4.svg) center/contain no-repeat;mask:url(lib/decori/campo4.svg) center/contain no-repeat}
+.verifica{border:1px solid var(--riga);border-inline-start:5px solid var(--v);border-radius:4px 12px 12px 4px;background:rgba(255,255,255,.7);padding:11px 15px;font-size:0.875rem}.verifica p{margin:5px 0 0!important}.verifica strong::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--v);margin-inline-end:8px}
+.sicuro{--v:#2f7d55}.uno{--v:#b98a3e}.dubbio{--v:#b3402e}
+.fonte{margin:0 0 10px}.fonte summary{font-weight:500;color:var(--tenue);font-size:0.8125rem}.fonte span{display:block;padding:5px 0 0 16px}
+@media(max-width:1100px){#scheda{width:380px}}
+@media(max-width:820px){
+ #app{grid-template-columns:1fr}#pannello{position:absolute;inset:0;padding-inline:18px;transform:translateX(-102%);visibility:hidden;transition:transform .25s,visibility .25s}.pan #pannello{transform:none;visibility:visible}
+ #chiudi-pannello,.solo-tel{display:block}#chiudi-pannello{float:right}
+ .solo-tel{position:absolute;top:12px;z-index:7;background:var(--carta);border:1px solid var(--oro);border-radius:99px;padding:9px 16px;font-weight:600;color:var(--lapis)}#apri-pannello{left:12px}#apri-comandi{right:12px}
+ .maplibregl-ctrl-top-right{top:52px}#comandi{top:62px;right:58px!important;left:auto;right:12px;align-items:flex-end;display:none}.com #comandi{display:flex}#comandi .gruppo{max-width:calc(100vw - 70px);flex-wrap:wrap;justify-content:flex-end;border-radius:22px}#rosa{display:none}
+ #scheda{inset:auto 0 0;width:auto;max-height:72%;border-radius:16px 16px 0 0}#foglio{inset:0;border-radius:0;border:0;padding-inline:18px}#foglio h2{font-size:1.5rem}
+ #app:has(#scheda:not([hidden])) #guida,#guida{left:12px;right:12px;width:auto;transform:none}#app:has(#scheda:not([hidden])) #guida{bottom:auto;top:62px}
+ #t-stato{font-size:0.875rem}#t-play span{display:none}
+}
+@media(max-width:820px){#pannello header{margin-inline:-18px;padding-inline:18px}#cielo{width:900px}#foglio .fronte{width:84px;margin:4px 44px 4px 10px}.testa .ombra{width:104px;height:104px}#monumenti i:nth-child(even){display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{#app{display:block}#pannello,main,.barra,.azioni,#guida{display:none!important}body{overflow:visible;background:#fff}#scheda{position:static;width:auto;border:0;box-shadow:none}}
+
+/* ---------- i giochi ---------- */
+.d-tempo{--d:url(lib/decori/tempo.svg)}.gi-niente{display:none!important}
+#b-gioca{display:flex;align-items:center;gap:12px;border:0;border-radius:14px;padding:9px 16px;min-height:58px;font:700 1.0625rem/1.2 var(--font-titoli);color:#1a2550;background:linear-gradient(180deg,#ffe3a1,#e2ab4b);box-shadow:0 3px 0 #a8752a,0 6px 16px rgba(120,80,20,.28);text-align:start}#b-gioca:hover{filter:brightness(1.05)}#b-gioca:active{transform:translateY(2px);box-shadow:0 1px 0 #a8752a}#b-gioca .dis{width:42px;height:42px}
+#b-gioca-tel{left:50%;transform:translateX(-50%);background:linear-gradient(180deg,#ffe3a1,#e2ab4b);color:#1a2550}
+.solo-tel#b-gioca-tel{display:none}
+@media(max-width:820px){.solo-tel#b-gioca-tel{display:block}}
+/* ---------- giochi e carte (giochi.js, motore comune del Metodo Atlanti), con i colori della carta antica ---------- */
+.giochi{position:fixed;z-index:30;top:14px;right:14px;bottom:14px;width:430px;overflow:auto;padding:16px 18px;background:var(--carta);color:var(--ink);border:3px solid var(--oro);border-radius:16px;box-shadow:0 14px 40px rgba(10,20,50,.45);font-size:1rem}
+.giochi h2{font:700 1.5rem var(--font-titoli);color:var(--lapis);margin:0 0 10px}.giochi h3{color:var(--lapis);font-size:1.125rem;line-height:1.35}
+.giochi button{min-height:44px;border:1px solid var(--lapis);border-radius:10px;background:#fff;color:var(--lapis);font-weight:600;padding:8px 12px;cursor:pointer}
+/* solo con un mouse vero: su iPhone il bordo resterebbe sul bottone toccato e sembrerebbe un suggerimento (23/12/2026) */
+@media (hover:hover){.giochi button:hover{border-color:var(--oro)}}
+.giochi .testo{border:0;background:none;min-height:0;text-decoration:underline;color:var(--lapis);padding:0}
+.giochi.in-caccia{top:auto;max-height:32vh}
+.giochi-chiudi{float:right;margin:0 0 6px 12px;width:44px;font-size:1.375rem;line-height:1;padding:0!important}   /* float come nel modello: le domande lunghe girano intorno alla ×, non ci passano sotto (visto su Android) */
+.giochi-scelta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.giochi-scelta b{width:100%;font-size:0.875rem;color:var(--tenue);font-weight:400}
+.giochi-scelta button[aria-pressed=true]{background:linear-gradient(180deg,var(--lapis2),var(--lapis));color:#fff}
+.giochi .giochi-giorno{display:block;width:100%;text-align:start;margin:12px 0;padding:12px 14px;border:0;color:#fff;background:linear-gradient(110deg,#12204a,#2c52a3)}
+.giochi .giochi-giorno strong{color:#ffd98a}.giochi .giochi-giorno:disabled{opacity:.75;cursor:default}
+.giochi-elenco,.giochi-scelte{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.giochi-elenco button,.giochi-scelte button{min-height:54px;text-align:start}
+.giochi-scelte{grid-template-columns:1fr}.giochi-scelte button{font-size:1.0625rem}
+.giochi-conto{color:var(--tenue);font-size:0.875rem;margin:0}
+.giochi-conto .sq0{color:#b3402e}.giochi-conto .sq1{color:#1f7a96}.giochi-conto .sq2{color:#4d7c2f}.giochi-conto .sq3{color:#6a4fa8}
+.giochi-esito{font-size:1.3125rem;font-weight:700;border-radius:12px;padding:10px 14px}.giochi-esito.si{color:#1d6b3e;background:#e6f4ea}.giochi-esito.no{color:#8f3424;background:#fbe7e1}
+.giochi-esito+.giochi-spiega,.giochi-spiega{font-size:1rem;line-height:1.45}
+.giochi .indizi{font-size:1.0625rem;line-height:1.4;padding-inline-start:24px}.giochi .indizi li{margin:5px 0}
+.giochi .album{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.giochi .carta{width:118px;min-height:128px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;border-radius:12px;border:3px solid #b9ab8a;background:linear-gradient(170deg,#fff,#f3e7c9);color:var(--ink);padding:8px}
+.giochi .carta.piccola{width:92px;min-height:98px;font-size:0.8125rem}
+.carta-rarita{font-size:0.6875rem;letter-spacing:.02em;color:var(--tenue);font-weight:700}
+.carta-bandiera{font-size:1.625rem;line-height:1}
+.carta-disegno svg{width:44px;height:44px;fill:none;stroke:var(--lapis);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;display:block}.carta.piccola .carta-disegno svg{width:32px;height:32px}.carta.r3 .carta-disegno svg{stroke:#6b4a06}   /* gli emblemi sono disegnati a linee, come nei vecchi giochi (riempiti, il pianoforte era un rettangolo) */
+.giochi-spiega{background:#fff;border-inline-start:5px solid var(--oro);border-radius:4px 10px 10px 4px;padding:8px 12px}
+.giochi .carta.r1{border-color:#2c52a3}.giochi .carta.r1 .carta-rarita{color:#2c52a3}
+.giochi .carta.r2{border-color:#7b3fb0;box-shadow:0 0 12px rgba(123,63,176,.45);background:linear-gradient(170deg,#fff,#eadcf6)}.giochi .carta.r2 .carta-rarita{color:#7b3fb0}
+.giochi .carta.r3{border-color:#c8921c;box-shadow:0 0 16px rgba(217,154,30,.7);background:linear-gradient(160deg,#fff6d8,#e9bf6c 70%,#c8921c)}.giochi .carta.r3 .carta-rarita{color:#6b4a06}
+@media(max-width:820px),(max-height:500px){.giochi{top:auto;left:0;right:0;bottom:0;width:auto;max-height:85vh;border-radius:16px 16px 0 0;border-bottom:0}.giochi.in-caccia{max-height:30vh}}
+@media(prefers-reduced-motion:reduce){.giochi .carta{box-shadow:none!important}}
+
+/* ---------- ricerca con bandierina (ricerca.js, dal modello del Metodo Atlanti, colori della carta antica) ---------- */
+.cerca{position:relative}
+.tendina{position:absolute;z-index:30;left:0;right:0;top:100%;margin:4px 0 0;padding:0;list-style:none;max-height:60vh;overflow:auto;background:#fffdf7;border:1px solid var(--riga);border-radius:10px;box-shadow:var(--ombra);color:var(--ink)}
+.tendina li[role=option]{display:flex;align-items:center;gap:10px;padding:8px 10px;cursor:pointer;border-top:1px solid var(--carta2)}
+.tendina li[aria-selected=true],.tendina li[role=option]:hover{background:var(--carta2);box-shadow:inset 3px 0 0 var(--oro)}
+.tendina .capo{padding:5px 10px;font-size:0.75rem;color:var(--tenue);background:var(--carta)}
+.tendina .chi{min-width:0;line-height:1.3}
+.tendina .chi em{color:var(--tenue);font-size:0.8125rem}
+.tendina .chi small{display:block;color:var(--tenue);font-size:0.75rem}
+.tendina .altrove{color:var(--lapis2);font-size:0.8125rem}
+.tendina mark{background:none;color:var(--lapis2);font-weight:700}
+.bandiera{flex:none;width:22px;text-align:center;font-size:1.125rem;line-height:1}
+.bandiera.sigla{font-size:0.625rem;font-weight:700;border:1px solid var(--tenue);border-radius:3px;padding:2px 0}
+.nascosto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.puntina{width:18px;height:18px;border-radius:50%;background:var(--oro);border:3px solid #fff8e6;box-shadow:0 0 0 6px rgba(185,138,62,.35)}
+/* telefono: il pannello copre tutto lo schermo e la casella sta in alto, quindi la tendina si apre in giù; è corta e,
+   quando tocchi la casella, la casella sale in cima al pannello: così la tendina non finisce sotto la tastiera */
+@media(max-width:820px){.tendina{max-height:36vh}.cerca{scroll-margin-top:8px}}
+
+/* ---------- «Portami lì» (portami.js, dal modello del Metodo Atlanti, colori della carta antica) ---------- */
+.portami{margin:10px 0 14px}
+.portami-va{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:22px;text-decoration:none;background:var(--lapis);color:#fff!important;font-weight:700;min-height:44px;box-sizing:border-box}
+.portami-va:hover{background:var(--lapis2)}
+.portami .nota{font-size:0.8125rem;color:var(--tenue);margin:6px 0 0}
+.portami-nota{color:#8a5a12!important}
+
+/* ---------- «Vicino a me» (vicino.js, dal modello del Metodo Atlanti) ---------- */
+.vicino-a-me{min-height:44px;width:100%}
+.vicino-a-me[aria-busy=true]{opacity:.7;cursor:progress}
+#vicino-stato:empty{display:none}
+.distanza{color:var(--tenue);font-size:.85em;font-style:normal;white-space:nowrap}
+.sei-qui{width:16px;height:16px;border-radius:50%;background:#2f8cff;border:3px solid #fff;box-shadow:0 0 0 0 rgba(47,140,255,.6);animation:sei-qui 2s infinite}
+@keyframes sei-qui{70%{box-shadow:0 0 0 14px rgba(47,140,255,0)}100%{box-shadow:0 0 0 0 rgba(47,140,255,0)}}
+@media(prefers-reduced-motion:reduce){.sei-qui{animation:none;box-shadow:0 0 0 6px rgba(47,140,255,.35)}}
+
+/* ---------- gradi e coriandoli dei giochi (ganci del motore in app.js) ---------- */
+.gi-grado p{margin:4px 0}.gi-grado>p:first-child{display:flex;align-items:center;gap:12px}.gi-grado b{color:#8a6414;font:700 1.0625rem var(--font-titoli);white-space:nowrap}
+.gi-grado i{flex:1;height:12px;border-radius:9px;background:linear-gradient(90deg,#d99a1e var(--p),rgba(29,58,122,.13) var(--p))}
+.giochi-suoni{float:right;margin:0 6px 6px 0;min-width:44px;font-size:1.1875rem;line-height:1}.giochi-suoni[aria-pressed=false]{opacity:.45;text-decoration:line-through}   /* bottone ♪ del motore (suoni.js) */
+.gi-festa{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:40}.gi-festa i{position:absolute;left:var(--x);top:-30px;color:var(--c);font-style:normal;font-size:1.375rem;animation:gi-cade 1.9s var(--r) ease-in both}
+@keyframes gi-cade{to{transform:translateY(105vh) rotate(260deg);opacity:.2}}
+@media(prefers-reduced-motion:reduce){.gi-festa{display:none}}
+
+/* suono di una domanda (motore comune dei giochi, d.suono) */
+.giochi-suono{margin:8px 0}.giochi-ascolta{min-height:52px;width:100%;font-size:1.1rem}
+
+/* domande «in fila» del motore comune (In fila nel tempo) */
+.giochi-fila button[disabled]{opacity:.55}.giochi-numero{display:inline-block;min-width:1.6em;margin-right:6px;border-radius:50%;background:var(--oro);color:var(--lapis);font-weight:700;text-align:center}
+.giochi-fila-giusta{margin:8px 0;padding-left:1.6em}.giochi-fila-giusta li{margin:3px 0}
+
+/* «Novità del mese» (novita.js, pezzo comune) */
+.apri-novita { position: relative; }
+.apri-novita.con-novita::after { content: ''; position: absolute; top: 4px; right: 4px; width: 9px; height: 9px; border-radius: 50%; background: var(--oro); box-shadow: 0 0 6px var(--oro); }
+.novita { position: fixed; z-index: 8; top: 12px; right: 12px; bottom: 12px; width: 380px; overflow: auto; padding: 18px; background: var(--carta); color: var(--ink); border: 1px solid var(--oro); border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+.novita .chiudi { float: right; }
+.novita h3 { margin: 16px 0 4px; }
+.novita-voci { list-style: none; padding: 0; margin: 4px 0 10px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.novita-numeri { color: var(--tenue); margin: 2px 0 8px; }
+@media (max-width: 700px) { .novita { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 85vh; border-radius: 12px 12px 0 0; } }
+.novita h2{font:700 1.375rem var(--font-titoli);color:var(--lapis);margin:0 0 8px}.novita .testo{border:0;background:none;color:var(--lapis);text-decoration:underline;cursor:pointer;padding:2px 0;font:inherit}
+.novita{z-index:35}
+.novita h3{text-transform:none}.novita h3::first-letter{text-transform:uppercase}   /* «Diciembre de 2026», non «Diciembre De 2026» */
+.novita-note li+li,.novita-note p+p{margin-top:8px}
+.novita button{font:inherit;color:var(--ink);background:var(--carta2);border:1px solid var(--riga);border-radius:8px;padding:6px 12px;cursor:pointer}.novita button.testo{background:none;border:0;padding:2px 0;color:var(--lapis);text-decoration:underline;text-align:left}.novita button:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+.giochi-nota,.novita-piede{color:var(--tenue);font-size:0.8125rem;margin:8px 0 0}.novita-piede{margin-top:14px}   /* classi proprie dei pezzi comuni (la .nota dell'atlante ha margin-top -7px) */
+.giochi button,.novita button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}   /* un tocco lungo selezionava il testo invece di premere (visto su Android) */
+
+/* ===== pezzi comuni del Metodo Atlanti del 24/12/2026: blocchi copiati da modello/stile.css, colori adattati alla scheda chiara ===== */
+:root{--fondo:#101c3f;--testo:#f2ecdf}   /* solo per i pezzi comuni: pannello del viaggio scuro come la testata */
+/* ---------- collegamenti e «Correggi alla fonte» (collegamenti.js) ---------- */
+.collegamenti a, .correggi a { white-space: nowrap; }
+.correggi { margin: 10px 0; padding: 8px 10px; border-left: 3px solid var(--oro); background: rgba(232, 200, 115, .06); border-radius: 0 8px 8px 0; }
+.correggi p { margin: 2px 0; }
+/* ---------- «Affidabilità visibile» (affidabilita.js): il livello si dice anche a parole, non solo col colore ---------- */
+.affidabilita { margin: -4px 0 10px; font-size: .85rem; color: var(--tenue); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.affidabilita-segno { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--tenue); }
+.affidabilita-alta .affidabilita-segno { background: #8fd17a; } .affidabilita-media .affidabilita-segno { background: #e8c873; } .affidabilita-bassa .affidabilita-segno { background: #e88a6a; }
+/* ---------- «Il mio viaggio» (viaggio.js, pezzo comune) ---------- */
+.apri-viaggio[data-n]::after { content: ' ' attr(data-n); color: var(--viaggio, var(--oro)); font-weight: 700; }
+.viaggio-posto { margin: 10px 0; }
+.viaggio-metti { border-color: var(--viaggio, var(--oro)); }
+.viaggio-metti[aria-pressed=true] { background: var(--viaggio, var(--oro)); color: var(--fondo); font-weight: 700; }
+.viaggio { position: fixed; z-index: 8; top: 12px; right: 12px; bottom: 12px; width: 400px; max-width: calc(100vw - 24px); box-sizing: border-box; overflow: auto;
+  padding: 18px; background: #1d1a14; color: #f5eedd; border: 1px solid var(--viaggio, #e8c873); border-radius: 12px; box-shadow: 0 8px 30px rgba(0, 0, 0, .5); }
+/* colori propri, come giochi e novità: su un atlante a scheda chiara il pannello resta leggibile (Personaggi) */
+.viaggio button, .viaggio input, .viaggio select { background: #2a251c; color: #f5eedd; border: 1px solid rgba(232, 200, 115, .4); border-radius: 8px; }
+.viaggio h2 { color: #f5eedd; } .viaggio a { color: var(--viaggio, #e8c873); }
+.viaggio .vg-nome .testo { color: #f5eedd; } .viaggio small, .viaggio .vg-somma, .viaggio .nota { color: #b9ad92; }
+.viaggio .chiudi { float: right; }
+.viaggio h3 { margin: 18px 0 6px; color: var(--viaggio, #e8c873); font-size: 1rem; }
+.vg-tappe { list-style: none; padding: 0; margin: 10px 0; }
+.vg-tappe li { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(232, 200, 115, .15); }
+.vg-n { flex: 0 0 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 0.8125rem; background: var(--viaggio, var(--oro)); color: var(--fondo); }
+.vg-nome { flex: 1; min-width: 0; }
+.vg-nome .testo { background: none; border: 0; padding: 0; color: var(--testo); text-align: left; text-decoration: underline; text-decoration-color: rgba(232, 200, 115, .4); }
+.vg-nome small { color: var(--tenue); }
+.vg-coord { display: none; }
+.vg-muovi { display: flex; gap: 4px; }
+.vg-muovi button { min-width: 36px; min-height: 36px; padding: 0; }
+.vg-muovi button:disabled { opacity: .35; }
+.vg-somma { color: var(--tenue); }
+.vg-comandi, .vg-link, .vg-calendario { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.vg-link a { display: inline-block; padding: 6px 10px; border: 1px solid var(--viaggio, var(--oro)); border-radius: 8px; color: var(--viaggio, var(--oro)); text-decoration: none; }
+.vg-scelta { display: block; margin: 4px 0 8px; }
+.vg-calendario input[type=number] { width: 4.5em; }
+.vg-stato:empty { display: none; }
+@media (max-width: 600px) { .viaggio { top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 80vh; } }
+@media print {
+  html.vg-stampa, html.vg-stampa body { height: auto !important; overflow: visible !important; background: #fff !important; color: #000 !important; }
+  html.vg-stampa body > :not(.viaggio) { display: none !important; }
+  html.vg-stampa .viaggio { position: static; display: block !important; width: auto; max-width: none; max-height: none; overflow: visible; padding: 0; border: 0; box-shadow: none; background: #fff; color: #000; }
+  html.vg-stampa .vg-no-stampa { display: none !important; }
+  html.vg-stampa .viaggio h2 { color: #000; }
+  html.vg-stampa .vg-tappe li { border-bottom: 1px solid #ccc; break-inside: avoid; }
+  html.vg-stampa .vg-n { background: #fff; color: #000; border: 1px solid #000; }
+  html.vg-stampa .vg-nome .testo { color: #000; text-decoration: none; font: inherit; font-weight: 700; }
+  html.vg-stampa .vg-nome small, html.vg-stampa .vg-somma { color: #333; }
+  html.vg-stampa .vg-coord { display: inline; }
+}
+/* ---------- «Nei dintorni, dagli altri atlanti» (ponte.js): il colore di ogni atlante arriva da style="--ponte-colore:#…" ---------- */
+.ponte-blocco { margin: 16px 0; padding-top: 10px; border-top: 1px solid var(--riga); }
+.ponte-blocco h3 { color: var(--oro); font-size: 0.9375rem; margin: 0 0 8px; }
+.ponte-gruppo { --ponte-colore: var(--oro); margin: 8px 0; padding: 6px 10px; background: var(--carta); border-left: 3px solid var(--ponte-colore); border-radius: 6px; }
+.ponte-atlante { margin: 0 0 4px; font-size: 0.8125rem; color: var(--ponte-colore); letter-spacing: .03em; }
+.ponte-voci { list-style: none; margin: 0; padding: 0; }
+.ponte-voci li { padding: 3px 0; }
+#scheda .ponte-voci a { color: var(--testo); text-decoration-color: var(--ponte-colore); }
+.ponte-km { color: var(--tenue); font-size: 0.75rem; white-space: nowrap; }
+.ponte-assaggio { opacity: .85; }
+.ponte-disponibile { margin: 4px 0 0; color: var(--ponte-colore); font-size: 0.8125rem; font-weight: 700; }
+.ponte-offerta { margin: 8px 0 0; color: var(--oro); font-size: 0.8125rem; text-align: center; }
+/* «Tutto su questo posto» (posto.js) — colore dell'atlante da --oro */
+.posto { margin: 12px 0; border: 1px solid rgba(232, 200, 115, .35); border-color: color-mix(in srgb, var(--oro) 35%, transparent); border-radius: 10px; background: rgba(0, 0, 0, .18); }
+.posto > summary { cursor: pointer; padding: 10px 12px; font-family: var(--font-menu); color: var(--oro); list-style: none; min-height: 44px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; }
+.posto > summary::-webkit-details-marker { display: none; }
+.posto > summary::before { content: '▸'; transition: transform .2s; }
+.posto[open] > summary::before { transform: rotate(90deg); }
+.posto > summary:focus-visible { outline: 2px solid var(--oro); outline-offset: 2px; }
+.posto-corpo { padding: 0 12px 10px; }
+.posto-parte { padding: 8px 0; border-top: 1px solid rgba(255, 255, 255, .08); }
+.posto-titolo { margin: 0 0 4px; font-size: 0.875rem; font-weight: 600; color: var(--oro); font-family: inherit; }
+.posto-testo { margin: 0 0 4px; font-size: 0.875rem; line-height: 1.45; }
+.posto-link, .posto-sedia, .posto-fonte { margin: 2px 0; font-size: 0.875rem; }
+.posto-fonte, .posto-attesa, .posto-vuoto { color: var(--tenue); font-size: 0.75rem; }
+.posto a { color: var(--oro); }
+.posto-giorni { display: flex; gap: 6px; margin: 4px 0; padding: 0; list-style: none; overflow-x: auto; }
+.posto-giorno { flex: 1 0 52px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; border-radius: 8px; background: rgba(255, 255, 255, .05); font-size: 0.8125rem; }
+.posto-quando { color: var(--tenue); text-transform: capitalize; }
+.posto-cielo { font-size: 1.25rem; line-height: 1; }
+.posto-gradi small { color: var(--tenue); }
+.posto-pioggia { font-size: 0.6875rem; color: var(--tenue); }
+.posto-specie { margin: 2px 0; padding-left: 18px; font-size: 0.875rem; }
+.posto-specie i { color: var(--tenue); font-size: 0.75rem; }
+/* Personaggi: la scheda è chiara (carta e inchiostro), quindi testo scuro dove il modello lo vuole chiaro */
+.affidabilita{margin:8px 0 0;padding:0 20px}
+.correggi{background:rgba(185,138,62,.08)}
+.ponte-gruppo{background:var(--carta2)}
+#scheda .ponte-voci a{color:var(--ink)}
+.posto{background:rgba(29,58,122,.05)}
+.posto a,.posto-titolo,.posto>summary{color:var(--lapis)}
+.posto-giorno{background:rgba(29,58,122,.07)}
+.posto-parte{border-top-color:var(--riga)}
+/* ---------- Telefono: ricerca sempre in vista (punto 21, come l'Archeologico), comandi della mappa nel menu «Mappa» ----------
+   la casella di ricerca (.cerca) si sposta qui da app.js (postoRicerca) quando lo schermo è stretto e il pannello è chiuso */
+#barra-telefono{display:none}
+@media(max-width:820px){
+ #barra-telefono{display:block;position:absolute;top:var(--tasti-top,calc(28px + 2.3rem));left:12px;right:12px;z-index:8}   /* sotto Filtri/Gioca/Mappa anche col testo ingrandito */
+ #barra-telefono:empty{display:none}
+ #barra-telefono .cerca{margin:0;padding:0;background:none}
+ /* 16 px: con caratteri più piccoli l'iPhone ingrandisce la pagina quando si tocca la casella */
+ #barra-telefono .cerca input{height:44px;font-size:1rem;box-shadow:var(--ombra)}
+ #barra-telefono .tendina{max-height:40vh}
+ #barra-telefono .cerca>p:not(:empty){margin:6px 0 0;padding:6px 12px;border-radius:10px;background:rgba(10,16,32,.85);color:#fff;font-size:0.8125rem}
+ #app:has(#barra-telefono .cerca) .maplibregl-ctrl-top-right{top:calc(var(--tasti-top,calc(28px + 2.3rem)) + 56px)}
+ #app:has(#barra-telefono .cerca) #comandi{top:calc(var(--tasti-top,calc(28px + 2.3rem)) + 58px)}
+ #app:has(#foglio:not([hidden])) #barra-telefono{display:none}
+}
+/* «Già letto» e «Le mie note» (punto 20), solo sul dispositivo */
+.miei{margin:10px 0 0}.miei p{margin:4px 0}.miei #a-letto{border:1px solid var(--lapis);background:#fff;color:var(--lapis);border-radius:99px;padding:5px 12px;font-size:0.8125rem;font-weight:600}.miei #a-letto[aria-pressed=true]{background:var(--lapis);color:#fff}
+.miei summary{cursor:pointer;color:var(--lapis);font-weight:600;padding:6px 0}.miei textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid var(--riga);border-radius:8px;background:#fff;color:var(--ink);resize:vertical}
+
+/* «I miei ricordi» (ricordi.js) e «Prima di andare» (avvertenze.js) */
+.ricordi { margin: 12px 0; padding-top: 8px; border-top: 1px solid var(--riga); }
+.ricordi h3 { color: var(--lapis); font-size: 0.9375rem; margin: 0 0 4px; }
+.ricordi p { margin: 4px 0; }
+.ricordi-bottoni { display: flex; flex-wrap: wrap; gap: 8px; }
+.ricordi-bottoni button { min-height: 44px; }
+.avvertenze, .avvertenze-zona { margin: 10px 0; padding: 8px 12px; border-left: 3px solid var(--oro); border-radius: 6px; background: rgba(185, 138, 62, .10); font-size: 0.875rem; line-height: 1.45; }
+.avvertenze strong { color: var(--ink); }
+.avvertenze p { margin: 4px 0 0; }
+.ricordi-bottoni button { border: 1px solid var(--lapis); border-radius: 10px; padding: 9px 12px; font-weight: 600; background: #fff; color: var(--lapis); font: inherit; font-weight: 600; cursor: pointer; }
+.ricordi-bottoni button:disabled { opacity: .5; cursor: default; }
+@media (hover: hover) { .ricordi-bottoni button:hover:not(:disabled) { background: var(--carta2); } }
+/* grandezza del testo (testo.js, «Aa»): 16 px di base; la percentuale rispetta la scelta fatta nel browser */
+html { font-size: calc(100% * var(--aa, 1)); }
+/* ---------- facile da usare per tutti (punto 47, dal modello del Metodo) ---------- */
+.testata-comandi { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.aa-bottone { min-width: 44px; min-height: 36px; font-weight: 700; border: 1px solid var(--lapis); border-radius: 10px; background: #fff; color: var(--lapis); padding: 2px 10px; }
+.aa-bottone[data-passo="1"], .aa-bottone[data-passo="2"] { background: var(--lapis); color: #fff; }
+.maplibregl-map { font-size: .8rem; line-height: 1.5; }
+.maplibregl-ctrl-attrib a { text-decoration: underline; }   /* un collegamento non si riconosce solo dal colore */
+@media (pointer: coarse) {   /* con le dita: 44 × 44 */
+  button, select, summary, input:not([type=checkbox]):not([type=radio]) { min-height: 44px; }
+  button, select { min-width: 44px; }
+  .maplibregl-ctrl-group button { width: 44px; height: 44px; }
+  .maplibregl-ctrl-attrib-button { width: 44px !important; height: 44px !important; min-height: 44px; background-size: 24px; background-position: center; background-repeat: no-repeat; }
+  .maplibregl-ctrl-attrib.maplibregl-compact { min-height: 44px; }
+  .collegamenti a, .portami-altre a, .link a { display: inline-block; padding-block: 13px; min-width: 44px; text-align: center; }   /* «Waze» era largo 33 */
+  .azioni a { display: inline-flex; align-items: center; min-height: 44px; }   /* «Segnala un errore» è un collegamento: anche lui 44 col dito */
+}
+/* ---------- «Qui e adesso» (adesso.js, pezzo comune): sul tema chiaro dell'atlante, come la finestra delle novità ---------- */
+.adesso { position: fixed; z-index: 35; top: 12px; right: 12px; bottom: 12px; width: 400px; max-width: calc(100vw - 24px); overflow: auto; padding: 18px; background: var(--carta); color: var(--ink); border: 1px solid var(--oro); border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+.adesso[hidden] { display: none; }
+.adesso h2 { font: 700 1.375rem var(--font-titoli); color: var(--lapis); margin: 0 0 6px; }
+.adesso button, .adesso select { font: inherit; font-family: var(--font-menu); background: #fff; color: var(--lapis); border: 1px solid var(--lapis); border-radius: 10px; padding: 8px 12px; min-height: 44px; }
+.adesso .chiudi { float: right; min-width: 44px; }
+.adesso button[aria-pressed=true] { background: var(--lapis); color: #fff; }
+.adesso-nota { color: var(--tenue); font-size: .93rem; margin: 6px 0; }
+.adesso-comandi { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.adesso-voci { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.adesso-voci button { width: 100%; text-align: start; color: var(--ink); border-color: var(--riga); }
+.adesso-voci strong { font-family: var(--font-titoli); color: var(--lapis); font-weight: 400; font-size: 1.07rem; }
+.adesso-voci small { display: block; color: var(--tenue); font-size: .9rem; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+.adesso a { color: var(--lapis); }
+.adesso-fonte { display: inline-block; padding: 12px 4px; font-size: .9rem; }
+.adesso .distanza { color: var(--tenue); font-size: .85rem; }
+@media (max-width: 700px) { .adesso { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-width: none; max-height: 85vh; border-radius: 12px 12px 0 0; } }
+/* tasti in alto sul telefono (Filtri, Gioca, Mappa): una riga che va a capo col testo grande, invece di tre posizioni fisse che si coprivano;
+   app.js misura la riga e passa --tasti-top, così la ricerca e i comandi della mappa scendono sotto */
+#tasti-tel{display:contents}
+@media(max-width:820px){
+ #tasti-tel{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;position:absolute;top:12px;left:12px;right:12px;z-index:7;pointer-events:none}
+ #tasti-tel .solo-tel{position:static;transform:none;pointer-events:auto;white-space:nowrap}
+ #tasti-tel #b-gioca-tel{order:1}#tasti-tel #apri-comandi{order:2}
+}
+/* «Raddrizza la mappa» (pezzo comune globo.js): colori e carattere dell'atlante, 44 px */
+.globo-raddrizza { position: absolute; z-index: 3; min-height: 44px; padding: 0 16px; border-radius: 22px; font-family: var(--font-menu, inherit); font-size: .95rem; line-height: 1.2; white-space: nowrap;
+  background: var(--carta, #f6ecd4); color: var(--lapis, #1a2550); border: 1px solid var(--oro, #c9a75c); box-shadow: 0 4px 16px rgba(0, 0, 0, .45); font-weight: 600; cursor: pointer; }
+.globo-raddrizza[hidden] { display: none; }

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlante dei Personaggi Storici</title>
+<meta name="claude:search" content="Interactive world atlas of historical figures on a 3D globe, in Italian, English, Spanish and French. Search a name in any script, stop the timeline to see who was alive, open illustrated life entries, follow journeys on the map, see family trees, compare lives, take school lessons and a map quiz. Lapis-blue and parchment antique globe look.">
+<meta name="description" content="Mappa mondiale dei personaggi storici: schede, viaggi, linea del tempo, percorsi per la scuola. In italiano, inglese, castellano, francese e catalano.">
+<meta name="theme-color" content="#101c3f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Personaggi">
+<link rel="icon" type="image/svg+xml" href="icona.svg">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="icone/icona-180.png">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="stile.css">
+<!-- anteprima del link: la scrive strumenti/anteprima_link.py, non a mano -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Atlante dei Personaggi Storici">
+<meta property="og:title" content="Atlante dei Personaggi Storici">
+<meta property="og:description" content="Mappa mondiale dei personaggi storici: schede, viaggi, linea del tempo, percorsi per la scuola. In italiano, inglese, castellano, francese e catalano.">
+<meta property="og:url" content="https://stefanokohtao.github.io/atlante-personaggi/">
+<meta property="og:image" content="https://stefanokohtao.github.io/atlante-personaggi/anteprima.jpg?i=e34f260c">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La scritta Atlante dei Personaggi Storici accanto a un globo su cui brillano i luoghi di nascita di migliaia di personaggi">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="ca_ES">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /anteprima del link -->
+</head>
+<body>
+<div id="app">
+  <aside id="pannello">
+    <header>
+      <button id="chiudi-pannello" class="tondo" type="button" aria-label="Chiudi">×</button>
+      <h1><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M40 57V46c6 0 9-2 9-7v-5l5-2-5-9C48 12 41 6 31 6 18 6 10 15 10 27c0 8 4 13 8 17v13" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 21c8 4 20 2 26-7M13 28c9 4 18 3 25-1" fill="none" stroke="#b98a3e" stroke-width="3.2" stroke-linecap="round"/></svg><span data-t="titolo">Atlante dei Personaggi Storici</span></h1>
+      <p class="sotto" data-t="sotto">Cinquemila anni di vite umane, sul luogo dove sono cominciate</p>
+      <div class="testata-comandi"><div id="lingue" class="pillole" role="group"></div><button id="aa" type="button">Aa</button></div>
+    </header>
+    <div id="casa-cerca" hidden></div>
+    <div class="cerca">
+      <input id="cerca" type="search" aria-label="Cerca un personaggio o una città…" autocomplete="off" spellcheck="false" enterkeyhint="search">
+    </div>
+    <p class="nota" data-t="esempi">Prova: Leonardo, 孔子, Σωκράτης, ابن سينا</p>
+    <button id="vicino-a-me" type="button" class="vuoto vicino-a-me"><span aria-hidden="true">📍</span> <span data-t="vi_btn">Nati vicino a me</span></button>
+    <p id="vicino-stato" class="nota" role="status" aria-live="polite"></p>
+    <button id="apri-viaggio" type="button" class="vuoto apri-viaggio"><span aria-hidden="true">🧭</span> <span data-t="g:Il mio viaggio">Il mio viaggio</span></button>
+    <button id="apri-novita" type="button" class="vuoto apri-novita" hidden><span aria-hidden="true">✦</span> <span data-t="g:Novità">Novità</span></button>
+    <button id="apri-adesso" type="button" class="vuoto apri-adesso" hidden><span aria-hidden="true">☀</span> <span data-t="g:Qui e adesso">Qui e adesso</span></button>
+    <button id="b-gioca" type="button"><i class="dis d-scuola"></i><span data-t="gi_b">Gioca con la storia</span></button>
+    <div class="griglia2">
+      <button id="b-scuola" class="pieno" type="button"><i class="dis d-scuola"></i><span data-t="scuola">Per la scuola</span></button>
+      <button id="b-numeri" class="pieno" type="button"><i class="dis d-numeri"></i><span data-t="numeri">Numeri e confronti</span></button>
+      <button id="b-guerre" class="vuoto" type="button"><i class="dis d-guerre"></i><span data-t="gu_b">Guerre</span></button>
+      <button id="b-scoperte" class="vuoto" type="button"><i class="dis d-scoperte"></i><span data-t="sc_b">Invenzioni e scoperte</span></button>
+      <button id="b-caso" class="vuoto" type="button"><i class="dis d-caso"></i><span data-t="acaso">Uno a caso</span></button>
+      <button id="b-fonti" class="vuoto" type="button"><i class="dis d-fonti"></i><span data-t="fonti">Fonti e metodo</span></button>
+    </div>
+    <p class="senza-rete"><button id="salva-rete" type="button" class="vuoto"><span aria-hidden="true">⤓</span> <span data-t="g:Salva per l'uso senza rete">Salva per l'uso senza rete</span></button> <span id="salva-stato" class="nota" role="status" aria-live="polite"></span></p>
+    <section id="ricordi" class="ricordi"></section>
+    <section><h2 data-t="campi">Campi</h2><div id="campi" class="chips"></div></section>
+    <details id="filtri"><summary data-t="filtri">Filtri</summary>
+    <label class="riga"><span data-t="paese">Nati nell'odierno paese</span><select id="paese"></select></label>
+    <label class="riga"><span data-t="mestiere">Ricordati per</span><select id="mestiere"></select></label>
+      <label class="spunta"><input type="checkbox" id="s-curate"><span data-t="curate">Solo schede scritte per l'Atlante</span></label>
+      <label class="spunta"><input type="checkbox" id="s-donne"><span data-t="donne">Solo donne</span></label>
+      <label class="spunta"><input type="checkbox" id="s-guerre"><span data-t="s_guerre">Hanno preso parte a una guerra</span></label>
+      <label class="spunta"><input type="checkbox" id="s-scop"><span data-t="s_scop">Hanno inventato o scoperto qualcosa</span></label>
+      <label class="spunta"><input type="checkbox" id="s-pref"><span data-t="preferiti">Solo i miei preferiti</span></label>
+      <label class="spunta"><input type="checkbox" id="s-letti"><span data-t="s_letti">Già letti</span></label>
+      <label class="spunta"><input type="checkbox" id="s-note"><span data-t="s_note">Con le mie note</span></label>
+      <label class="spunta"><input type="checkbox" id="s-facile"><span data-t="facilita">Lettura facilitata: testo grande e spaziato</span></label>
+    </details>
+    <button id="azzera" class="testo" type="button" data-t="azzera" hidden>Togli tutti i filtri</button>
+    <h2 class="conta"><span id="conta">…</span> <span data-t="persone">persone</span></h2>
+    <p id="attivo" class="nota" hidden></p>
+    <ul id="elenco"></ul>
+  </aside>
+  <main>
+    <div id="cielo" aria-hidden="true"></div>
+    <div id="mappa" role="application"></div>
+    <p id="mappa-no" hidden></p>
+    <div id="barra-telefono"></div>
+    <div id="tasti-tel">
+      <button id="apri-pannello" class="solo-tel" type="button">☰ <span data-t="filtri">Filtri</span></button>
+      <button id="apri-comandi" class="solo-tel" type="button" data-t="mappa">Mappa</button>
+      <button id="b-gioca-tel" class="solo-tel" type="button">★ <span data-t="gi_gioca">Gioca</span></button>
+    </div>
+    <div id="comandi">
+      <div class="gruppo"><button id="v-globo" type="button" aria-pressed="true" data-t="globo">Globo</button><button id="v-piana" type="button" aria-pressed="false" data-t="piana">Piana</button></div>
+      <div class="gruppo"><button id="v-carta" type="button" aria-pressed="true" data-t="carta">Carta antica</button><button id="v-sat" type="button" aria-pressed="false" data-t="sat">Satellite</button></div>
+      <div class="gruppo"><button id="v-confini" type="button" aria-pressed="true" data-t="confini">Confini dell'epoca</button><button id="v-nomi" type="button" aria-pressed="false" data-t="nomi_o">Nomi originali</button><button id="v-batt" type="button" aria-pressed="false" data-t="batt">Battaglie dell'epoca</button></div>
+      <div class="gruppo"><button id="v-musica" type="button" aria-pressed="false" data-t="musica">♪ Musica</button></div>
+    </div>
+    <div id="rosa" aria-hidden="true"></div>
+    <p id="conf-nota" hidden></p>
+    <div id="guida" hidden></div>
+    <section id="tempo">
+      <div class="t-testa">
+        <button id="t-play" class="pieno" type="button">▶ <span>Fai scorrere i secoli</span></button>
+        <strong id="t-stato"></strong>
+        <button id="t-tutta" class="vuoto" type="button" data-t="tutta">Tutta la storia</button>
+      </div>
+      <div id="t-vite"></div>
+      <div id="t-asse"><div id="monumenti" aria-hidden="true"></div><canvas id="t-tela"></canvas><i id="t-ago" hidden></i><input id="t-anno" type="range" aria-label="Anno" min="0" max="1000" value="1000"></div>
+    </section>
+  </main>
+  <article id="scheda" hidden></article>
+  <section id="foglio" hidden></section>
+</div>
+<script src="lib/maplibre-gl.js"></script>
+<script src="musica.js"></script>
+<script>var IMPRONTA_DATI = 'cb2788885d';</script><!-- scritta da strumenti/impronta_dati.py: tutti i file di dati/ si chiedono con la stessa impronta -->
+<script src="elisione.js?v=2"></script>
+<script src="lingue.js"></script>
+<script src="logica.js"></script>
+<script src="ricerca.js?v=3"></script>
+<script src="portami.js?v=4"></script>
+<script src="collegamenti.js?v=3"></script>
+<script src="salva.js?v=1"></script>
+<script src="affidabilita.js?v=2"></script>
+<script src="omonimi.js?v=1"></script>
+<script src="viaggio.js?v=2"></script>
+<script src="ponte.js?v=4"></script>
+<script src="posto.js?v=4"></script>
+<script src="vicino.js?v=2"></script>
+<script src="novita.js?v=8"></script>
+<script src="traduci.js"></script>
+<script src="famiglia.js"></script>
+<script src="scuola.js"></script>
+<script src="suoni.js?v=2"></script>
+<script src="giochi.js?v=21"></script>
+<script src="giochi-personaggi.js?v=5"></script>
+<script src="nomi_mappa.js?v=1"></script>
+<script src="ricordi.js?v=1"></script>
+<script src="avvertenze.js?v=1"></script>
+<script src="testo.js?v=1"></script>
+<script src="globo.js?v=1"></script>
+<script src="adesso.js?v=3"></script>
+<script src="app.js"></script>
+</body>
+</html>
