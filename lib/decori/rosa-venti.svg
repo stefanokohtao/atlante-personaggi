@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="-64 -64 128 128">
+  <!-- Rosa dei venti da atlante antico. Disegno originale dell'Atlante. -->
+  <g stroke="#5c2c12" stroke-width="1" stroke-linejoin="round">
+    <circle r="44" fill="#f6f1e7" fill-opacity=".14" stroke="#e8c98a" stroke-opacity=".7"/>
+    <circle r="40" fill="none" stroke="#e8c98a" stroke-opacity=".5" stroke-dasharray="1.5 3.2"/>
+    <circle r="24" fill="none" stroke="#e8c98a" stroke-opacity=".5"/>
+    <!-- punte diagonali -->
+    <g>
+      <path d="M0 0L26-26L3.5 3.5Z" fill="#7a5320"/><path d="M0 0L26-26L-3.5-3.5Z" fill="#e8c98a"/>
+      <path d="M0 0L26 26L-3.5 3.5Z" fill="#7a5320"/><path d="M0 0L26 26L3.5-3.5Z" fill="#e8c98a"/>
+      <path d="M0 0L-26 26L-3.5-3.5Z" fill="#7a5320"/><path d="M0 0L-26 26L3.5 3.5Z" fill="#e8c98a"/>
+      <path d="M0 0L-26-26L3.5-3.5Z" fill="#7a5320"/><path d="M0 0L-26-26L-3.5 3.5Z" fill="#e8c98a"/>
+    </g>
+    <!-- punte cardinali -->
+    <path d="M0-52L7-7L0 0Z" fill="#f6f1e7"/><path d="M0-52L-7-7L0 0Z" fill="#9a4a1f"/>
+    <path d="M52 0L7 7L0 0Z" fill="#f6f1e7"/><path d="M52 0L7-7L0 0Z" fill="#9a4a1f"/>
+    <path d="M0 52L-7 7L0 0Z" fill="#f6f1e7"/><path d="M0 52L7 7L0 0Z" fill="#9a4a1f"/>
+    <path d="M-52 0L-7-7L0 0Z" fill="#f6f1e7"/><path d="M-52 0L-7 7L0 0Z" fill="#9a4a1f"/>
+    <circle r="3.4" fill="#e8c98a"/>
+    <!-- la N del nord, disegnata a tratti -->
+    <path d="M-4.5-55V-63L4.5-55V-63" fill="none" stroke="#f6f1e7" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+</svg>
